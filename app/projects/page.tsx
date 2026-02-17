@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
@@ -20,6 +20,16 @@ export default function ProjectsPage() {
     return "all";
   });
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
+
+  // Sync statusFilter with URL search params on navigation
+  useEffect(() => {
+    const urlStatus = searchParams.get("status");
+    if (urlStatus === "active" || urlStatus === "paused" || urlStatus === "completed" || urlStatus === "abandoned") {
+      setStatusFilter(urlStatus);
+    } else {
+      setStatusFilter("all");
+    }
+  }, [searchParams]);
 
   const projects = useQuery(api.projects.getProjects, {
     status: statusFilter === "all" ? undefined : statusFilter,
