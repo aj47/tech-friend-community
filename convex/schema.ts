@@ -66,8 +66,10 @@ const schema = defineSchema({
     status: v.union(
       v.literal("active"),
       v.literal("paused"),
-      v.literal("completed")
+      v.literal("completed"),
+      v.literal("abandoned")
     ),
+    abandonReason: v.optional(v.string()),
     createdAt: v.number(),
     updatedAt: v.number(),
   })
@@ -82,7 +84,8 @@ const schema = defineSchema({
     type: v.union(
       v.literal("pr_merged"),
       v.literal("feedback_accepted"),
-      v.literal("issue_merged")
+      v.literal("issue_merged"),
+      v.literal("feedback_given")
     ),
     githubUrl: v.string(),
     pointsAwarded: v.number(),
@@ -137,7 +140,8 @@ const schema = defineSchema({
       v.literal("reward_redeemed"),
       v.literal("reward_fulfilled"),
       v.literal("new_project"),
-      v.literal("comment") // Legacy type from old data
+      v.literal("comment"), // Legacy type from old data
+      v.literal("feedback_received")
     ),
     title: v.string(),
     message: v.string(),
@@ -149,6 +153,16 @@ const schema = defineSchema({
   })
     .index("by_user", ["userId"])
     .index("by_user_unread", ["userId", "isRead"]),
+
+  // Feedback table - comments/feedback on projects
+  feedback: defineTable({
+    projectId: v.id("projects"),
+    userId: v.id("users"),
+    text: v.string(),
+    createdAt: v.number(),
+  })
+    .index("by_project", ["projectId"])
+    .index("by_user", ["userId"]),
 });
 
 export default schema;

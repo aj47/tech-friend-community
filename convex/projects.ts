@@ -21,6 +21,8 @@ export const submitProject = mutation({
       state: v.union(v.literal("open"), v.literal("closed")),
       labels: v.array(v.string()),
     }))),
+    status: v.optional(v.union(v.literal("active"), v.literal("abandoned"))),
+    abandonReason: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     const userId = await auth.getUserId(ctx);
@@ -50,7 +52,8 @@ export const submitProject = mutation({
       helpWanted: args.helpWanted,
       tags: args.tags,
       githubIssues: args.githubIssues || [],
-      status: "active",
+      status: args.status || "active",
+      abandonReason: args.abandonReason,
       createdAt: Date.now(),
       updatedAt: Date.now(),
     });
@@ -65,7 +68,7 @@ export const submitProject = mutation({
 export const getProjects = query({
   args: {
     status: v.optional(
-      v.union(v.literal("active"), v.literal("paused"), v.literal("completed"))
+      v.union(v.literal("active"), v.literal("paused"), v.literal("completed"), v.literal("abandoned"))
     ),
     tag: v.optional(v.string()),
     limit: v.optional(v.number()),
@@ -229,8 +232,9 @@ export const updateProject = mutation({
     helpWanted: v.optional(v.string()),
     tags: v.optional(v.array(v.string())),
     status: v.optional(
-      v.union(v.literal("active"), v.literal("paused"), v.literal("completed"))
+      v.union(v.literal("active"), v.literal("paused"), v.literal("completed"), v.literal("abandoned"))
     ),
+    abandonReason: v.optional(v.string()),
     githubIssues: v.optional(v.array(v.object({
       number: v.number(),
       title: v.string(),
@@ -272,6 +276,7 @@ export const updateProject = mutation({
     if (args.helpWanted !== undefined) updates.helpWanted = args.helpWanted;
     if (args.tags !== undefined) updates.tags = args.tags;
     if (args.status !== undefined) updates.status = args.status;
+    if (args.abandonReason !== undefined) updates.abandonReason = args.abandonReason;
     if (args.githubIssues !== undefined) updates.githubIssues = args.githubIssues;
 
     await ctx.db.patch(args.projectId, updates);
