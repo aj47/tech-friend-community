@@ -22,19 +22,22 @@ import {
   Bug,
   Tag,
   Pencil,
+  Star,
 } from "lucide-react";
 import Link from "next/link";
 
-const TYPE_ICONS = {
+const TYPE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   pr_merged: GitPullRequest,
   feedback_accepted: MessageSquare,
   issue_merged: Bug,
+  feedback_given: Star,
 };
 
-const TYPE_LABELS = {
+const TYPE_LABELS: Record<string, string> = {
   pr_merged: "Merged PR",
   feedback_accepted: "Feedback",
   issue_merged: "Issue Fixed",
+  feedback_given: "Feedback Given",
 };
 
 export default function ProjectDetailPage() {
