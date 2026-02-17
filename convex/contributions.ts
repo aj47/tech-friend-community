@@ -7,6 +7,7 @@ const POINT_VALUES = {
   pr_merged: 50,
   feedback_accepted: 20,
   issue_merged: 30,
+  feedback_given: 5,
 };
 
 // Tier thresholds
@@ -36,7 +37,8 @@ export const submitContribution = mutation({
     type: v.union(
       v.literal("pr_merged"),
       v.literal("feedback_accepted"),
-      v.literal("issue_merged")
+      v.literal("issue_merged"),
+      v.literal("feedback_given")
     ),
     githubUrl: v.string(),
   },

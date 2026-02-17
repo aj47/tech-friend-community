@@ -14,7 +14,7 @@ interface ProjectCardProps {
     githubRepoName: string;
     helpWanted: string;
     tags: string[];
-    status: "active" | "paused" | "completed";
+    status: "active" | "paused" | "completed" | "abandoned";
     owner?: {
       _id: Id<"users">;
       name?: string | null;
@@ -60,6 +60,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 ? "bg-[#00FF41]/20 text-[#00FF41]"
                 : project.status === "paused"
                 ? "bg-yellow-500/20 text-yellow-500"
+                : project.status === "abandoned"
+                ? "bg-red-500/20 text-red-400"
                 : "bg-gray-500/20 text-gray-500"
             }`}
           >

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useAuthActions } from "@convex-dev/auth/react";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import { Bell, Hammer, Trophy, User, LogOut, Menu, X, Gift, Bug } from "lucide-react";
+import { Bell, Hammer, Trophy, User, LogOut, Menu, X, Gift, Bug, Archive } from "lucide-react";
 import { useState } from "react";
 import { PointsBadge } from "./PointsBadge";
 
@@ -55,6 +55,13 @@ export function Navbar() {
               >
                 <Gift className="h-4 w-4 mr-1" />
                 Rewards
+              </Link>
+              <Link
+                href="/projects?status=abandoned"
+                className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-300 hover:text-[#00FF41]"
+              >
+                <Archive className="h-4 w-4 mr-1" />
+                Abandoned
               </Link>
             </div>
           </div>
@@ -165,6 +172,13 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
             >
               Rewards
+            </Link>
+            <Link
+              href="/projects?status=abandoned"
+              className="block px-4 py-2 text-base font-medium text-gray-300 hover:bg-[#111111]"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Abandoned
             </Link>
             <Link
               href="/profile"

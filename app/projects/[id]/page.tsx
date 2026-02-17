@@ -7,6 +7,7 @@ import { api } from "@/convex/_generated/api";
 import { Navbar } from "@/components/Navbar";
 import { ContributionForm } from "@/components/ContributionForm";
 import { PointsBadge } from "@/components/PointsBadge";
+import { FeedbackSection } from "@/components/FeedbackSection";
 import type { Id } from "@/convex/_generated/dataModel";
 import {
   ArrowLeft,
@@ -21,19 +22,22 @@ import {
   Bug,
   Tag,
   Pencil,
+  Star,
 } from "lucide-react";
 import Link from "next/link";
 
-const TYPE_ICONS = {
+const TYPE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   pr_merged: GitPullRequest,
   feedback_accepted: MessageSquare,
   issue_merged: Bug,
+  feedback_given: Star,
 };
 
-const TYPE_LABELS = {
+const TYPE_LABELS: Record<string, string> = {
   pr_merged: "Merged PR",
   feedback_accepted: "Feedback",
   issue_merged: "Issue Fixed",
+  feedback_given: "Feedback Given",
 };
 
 export default function ProjectDetailPage() {
@@ -143,6 +147,8 @@ export default function ProjectDetailPage() {
                     ? "bg-[#00FF41]/20 text-[#00FF41]"
                     : project.status === "paused"
                     ? "bg-yellow-500/20 text-yellow-500"
+                    : project.status === "abandoned"
+                    ? "bg-red-500/20 text-red-400"
                     : "bg-gray-500/20 text-gray-500"
                 }`}
               >
@@ -189,6 +195,16 @@ export default function ProjectDetailPage() {
           </h2>
           <p className="text-gray-300">{project.helpWanted}</p>
         </div>
+
+        {/* Abandon Reason */}
+        {project.status === "abandoned" && project.abandonReason && (
+          <div className="bg-[#111111] border border-red-500/30 rounded-lg p-6 mb-8">
+            <h2 className="text-lg font-semibold text-red-400 mb-3">
+              Why This Project Was Abandoned
+            </h2>
+            <p className="text-gray-300">{project.abandonReason}</p>
+          </div>
+        )}
 
         {/* GitHub Issues */}
         {project.githubIssues && project.githubIssues.length > 0 && (
@@ -402,6 +418,11 @@ export default function ProjectDetailPage() {
               <p className="text-gray-500">No verified contributions yet</p>
             </div>
           )}
+        </div>
+
+        {/* Feedback Section */}
+        <div className="mt-8">
+          <FeedbackSection projectId={projectId} />
         </div>
       </div>
     </div>

@@ -45,7 +45,7 @@ export default function EditProjectPage() {
   const [helpWanted, setHelpWanted] = useState("");
   const [tags, setTags] = useState<string[]>([]);
   const [customTag, setCustomTag] = useState("");
-  const [status, setStatus] = useState<"active" | "paused" | "completed">("active");
+  const [status, setStatus] = useState<"active" | "paused" | "completed" | "abandoned">("active");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
