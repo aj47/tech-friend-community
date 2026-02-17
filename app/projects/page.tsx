@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { Navbar } from "@/components/Navbar";
@@ -9,8 +10,15 @@ import { Search, Filter, Plus } from "lucide-react";
 import Link from "next/link";
 
 export default function ProjectsPage() {
+  const searchParams = useSearchParams();
   const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState<"active" | "paused" | "completed" | "all">("all");
+  const [statusFilter, setStatusFilter] = useState<"active" | "paused" | "completed" | "abandoned" | "all">(() => {
+    const urlStatus = searchParams.get("status");
+    if (urlStatus === "active" || urlStatus === "paused" || urlStatus === "completed" || urlStatus === "abandoned") {
+      return urlStatus;
+    }
+    return "all";
+  });
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
   const projects = useQuery(api.projects.getProjects, {
@@ -78,7 +86,7 @@ export default function ProjectsPage() {
               value={statusFilter}
               onChange={(e) =>
                 setStatusFilter(
-                  e.target.value as "active" | "paused" | "completed" | "all"
+                  e.target.value as "active" | "paused" | "completed" | "abandoned" | "all"
                 )
               }
               className="px-4 py-3 bg-[#111111] border border-[#333333] rounded-lg text-white focus:outline-none focus:border-[#00FF41]"
@@ -87,6 +95,7 @@ export default function ProjectsPage() {
               <option value="active">Active</option>
               <option value="paused">Paused</option>
               <option value="completed">Completed</option>
+              <option value="abandoned">Abandoned</option>
             </select>
           </div>
         </div>

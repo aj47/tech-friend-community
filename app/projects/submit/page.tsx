@@ -34,6 +34,8 @@ export default function SubmitProjectPage() {
   const [helpWanted, setHelpWanted] = useState("");
   const [tags, setTags] = useState<string[]>([]);
   const [customTag, setCustomTag] = useState("");
+  const [isAbandoned, setIsAbandoned] = useState(false);
+  const [abandonReason, setAbandonReason] = useState("");
 
   const [isFetchingRepo, setIsFetchingRepo] = useState(false);
   const [repoInfo, setRepoInfo] = useState<{
@@ -190,6 +192,8 @@ export default function SubmitProjectPage() {
         helpWanted: helpWanted.trim(),
         tags,
         githubIssues: selectedIssues,
+        status: isAbandoned ? "abandoned" : "active",
+        abandonReason: isAbandoned ? abandonReason.trim() || undefined : undefined,
       });
 
       router.push(`/projects/${projectId}`);
@@ -480,6 +484,40 @@ export default function SubmitProjectPage() {
                 </button>
               ))}
             </div>
+          </div>
+
+          {/* Abandoned Project Toggle */}
+          <div className="bg-[#111111] border border-[#222222] rounded-lg p-4">
+            <label className="flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isAbandoned}
+                onChange={(e) => setIsAbandoned(e.target.checked)}
+                className="sr-only peer"
+              />
+              <div className="relative w-11 h-6 bg-[#333333] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-500"></div>
+              <span className="ms-3 text-sm font-medium text-gray-300">
+                This is an abandoned project
+              </span>
+            </label>
+            <p className="mt-2 text-xs text-gray-500">
+              Mark this if you've stopped working on the project and want community feedback
+            </p>
+
+            {isAbandoned && (
+              <div className="mt-4">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
+                  Why did you abandon this project?
+                </label>
+                <textarea
+                  value={abandonReason}
+                  onChange={(e) => setAbandonReason(e.target.value)}
+                  placeholder="E.g., Lost motivation, ran into technical challenges, pivoted to another idea..."
+                  rows={3}
+                  className="w-full px-4 py-3 bg-[#0A0A0A] border border-[#333333] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#00FF41] resize-none"
+                />
+              </div>
+            )}
           </div>
 
           {/* Error */}
